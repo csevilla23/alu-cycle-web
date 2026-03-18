@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alueuropa Reciclado | Compra y gestión de chatarra de aluminio</title>
+  <meta
+    name="description"
+    content="División de reciclado de Alueuropa para la compra, recogida y valorización de chatarra de aluminio para empresas industriales en España."
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --soft: #f8fafc;
+      --blue: #1d4ed8;
+      --blue-dark: #1e3a8a;
+      --emerald: #059669;
+      --white: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--soft);
+      color: var(--navy);
+    }
+
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .card-shadow {
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    .hero-overlay {
+      background: linear-gradient(90deg, rgba(2, 6, 23, 0.84) 0%, rgba(15, 23, 42, 0.72) 45%, rgba(15, 23, 42, 0.35) 100%);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(29, 78, 216, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-mark span {
+      color: white;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-size: 0.95rem;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--blue);
+      background: rgba(29, 78, 216, 0.08);
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .metric-card {
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+    }
+
+    .image-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.75rem;
+      min-height: 260px;
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .image-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.08));
+    }
+
+    .image-card-content {
+      position: absolute;
+      left: 1.5rem;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 1;
+      color: white;
+    }
+
+    .step-line {
+      position: absolute;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      left: 1rem;
+      width: 2px;
+      background: linear-gradient(to bottom, #bfdbfe, #cbd5e1);
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 340px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/85 backdrop-blur-xl">
+    <div class="shell px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-4">
+        <a href="#top" class="flex items-center gap-3">
+          <div class="brand-mark"><span>AL</span></div>
+          <div>
+            <div class="text-sm font-semibold tracking-[0.18em] text-slate-500 uppercase">Alueuropa Reciclado</div>
+            <div class="text-xs text-slate-400">División de compra y gestión de chatarra de aluminio</div>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a class="transition hover:text-slate-950" href="#solucion">Solución</a>
+          <a class="transition hover:text-slate-950" href="#ventajas">Ventajas</a>
+          <a class="transition hover:text-slate-950" href="#proceso">Proceso</a>
+          <a class="transition hover:text-slate-950" href="#resultados">Resultados</a>
+          <a class="transition hover:text-slate-950" href="#contacto">Contacto</a>
+        </nav>
+
+        <a href="#contacto" class="hidden sm:inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">
+          Solicitar auditoría
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="relative isolate overflow-hidden">
+      <div class="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=80"
+          alt="Instalación industrial y entorno corporativo"
+          class="h-full w-full object-cover"
+        />
+        <div class="hero-overlay absolute inset-0"></div>
+      </div>
+
+      <div class="shell relative px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28">
+        <div class="hero-grid items-end">
+          <div class="max-w-3xl text-white">
+            <span class="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-100">
+              Solución B2B para industria y transformación
+            </span>
+
+            <h1 class="mt-6 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+              La solución de Alueuropa para la compra y valorización de chatarra de aluminio
+            </h1>
+
+            <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-200">
+              Optimizamos la gestión de chatarra de aluminio para empresas industriales con una propuesta basada en clasificación correcta, recogidas ágiles, trazabilidad documental y una relación comercial más transparente.
+            </p>
+
+            <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+              <a href="#ventajas" class="inline-flex items-center justify-center rounded-full bg-emerald-500 px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 transition hover:bg-emerald-400">
+                Ver propuesta de valor
+              </a>
+              <a href="#proceso" class="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/20">
+                Cómo se implementa
+              </a>
+            </div>
+          </div>
+
+          <div class="grid gap-4">
+            <div class="glass card-shadow rounded-3xl border border-white/30 p-6">
+              <div class="text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">Indicadores clave</div>
+              <div class="mt-5 grid grid-cols-2 gap-4">
+                <div class="rounded-2xl bg-white p-4">
+                  <div class="text-3xl font-extrabold text-slate-950">48 h</div>
+                  <div class="mt-1 text-sm text-slate-500">Objetivo de recogida</div>
+                </div>
+                <div class="rounded-2xl bg-white p-4">
+                  <div class="text-3xl font-extrabold text-slate-950">30 días</div>
+                  <div class="mt-1 text-sm text-slate-500">Plazo de pago estándar</div>
+                </div>
+                <div class="rounded-2xl bg-white p-4">
+                  <div class="text-3xl font-extrabold text-slate-950">95%</div>
+                  <div class="mt-1 text-sm text-slate-500">Ahorro energético por reciclaje</div>
+                </div>
+                <div class="rounded-2xl bg-white p-4">
+                  <div class="text-3xl font-extrabold text-slate-950">100%</div>
+                  <div class="mt-1 text-sm text-slate-500">Trazabilidad documental</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-3xl border border-white/15 bg-slate-950/55 p-5 text-slate-200 shadow-2xl">
+              <div class="text-sm font-semibold text-white">Qué mejora frente a un gestor convencional</div>
+              <div class="mt-3 space-y-3 text-sm text-slate-300">
+                <div class="flex items-start gap-3">
+                  <span class="mt-1 h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                  <span>Clasificación por aleación y tipología para proteger el valor real del material.</span>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="mt-1 h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                  <span>Contenedores adaptados al espacio y al flujo real de producción.</span>
+                </div>
+                <div class="flex items-start gap-3">
+                  <span class="mt-1 h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                  <span>Seguimiento más claro y soporte documental integrado en la operativa.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="solucion" class="shell px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+        <div>
+          <span class="section-kicker">Visión estratégica</span>
+          <h2 class="mt-5 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+            La chatarra de aluminio no es solo un residuo: es una palanca financiera y operativa
+          </h2>
+          <p class="mt-5 text-lg leading-8 text-slate-600">
+            Muchas plantas industriales mantienen acuerdos históricos poco competitivos: precios bajos, recogidas lentas, escasa transparencia y pérdida de espacio productivo. Una estrategia moderna debe tratar la chatarra como un activo valorizable.
+          </p>
+
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            <div class="metric-card card-shadow">
+              <div class="text-sm font-semibold uppercase tracking-[0.15em] text-blue-700">Más control</div>
+              <p class="mt-3 text-sm leading-7 text-slate-600">
+                Información clara de clasificación, pesaje y evolución del servicio en un marco más ordenado.
+              </p>
+            </div>
+
+            <div class="metric-card card-shadow">
+              <div class="text-sm font-semibold uppercase tracking-[0.15em] text-emerald-700">Más espacio</div>
+              <p class="mt-3 text-sm leading-7 text-slate-600">
+                La recogida programada evita acumulaciones, reduce cuellos de botella y mejora la organización interna.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <article class="image-card card-shadow min-h-[300px]">
+            <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80" alt="Ingeniería y análisis industrial" />
+            <div class="image-card-content">
+              <h3 class="text-xl font-bold">Auditoría técnica y comercial</h3>
+              <p class="mt-2 text-sm text-slate-200">
+                Análisis de volúmenes, aleaciones, ritmo de generación y puntos de mejora.
+              </p>
+            </div>
+          </article>
+
+          <article class="image-card card-shadow min-h-[300px]">
+            <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=1200&q=80" alt="Operativa de planta y logística" />
+            <div class="image-card-content">
+              <h3 class="text-xl font-bold">Operativa adaptada a planta</h3>
+              <p class="mt-2 text-sm text-slate-200">
+                Contenedores, frecuencia y logística diseñados según el espacio real disponible.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ventajas" class="bg-slate-950 py-16 md:py-24 text-white">
+      <div class="shell px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-blue-200">
+            Ventaja competitiva
+          </span>
+
+          <h2 class="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
+            Una propuesta seria, medible y fácil de comparar
+          </h2>
+
+          <p class="mt-5 text-lg leading-8 text-slate-300">
+            Frente al modelo tradicional basado en opacidad y servicio reactivo, proponemos un esquema con criterios claros de clasificación, rapidez operativa, documentación ordenada y una base económica alineada con el valor real del aluminio reciclado.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div class="rounded-[2rem] border border-white/10 bg-white/5 p-6 card-shadow">
+            <div class="chart-box">
+              <canvas id="radarChart"></canvas>
+            </div>
+            <p class="mt-4 text-sm text-slate-400">
+              Comparativa conceptual entre un proveedor estándar y un modelo integral orientado a valor.
+            </p>
+          </div>
+
+          <div class="grid gap-5">
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+              <div class="text-sm font-semibold uppercase tracking-[0.15em] text-blue-300">01 · Precio</div>
+              <h3 class="mt-2 text-xl font-bold">Clasificación que protege el valor de cada partida</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-300">
+                No todo el aluminio debe tratarse como mezcla. Segmentar por perfil, recorte, fundición o aleación puede cambiar de forma sensible el retorno económico.
+              </p>
+            </div>
+
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+              <div class="text-sm font-semibold uppercase tracking-[0.15em] text-emerald-300">02 · Logística</div>
+              <h3 class="mt-2 text-xl font-bold">Recogida ágil y contenedores dimensionados</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-300">
+                La logística debe acompañar a producción, no interrumpirla. La rapidez de retirada tiene impacto directo en orden interno y capacidad operativa.
+              </p>
+            </div>
+
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+              <div class="text-sm font-semibold uppercase tracking-[0.15em] text-amber-300">03 · Gestión</div>
+              <h3 class="mt-2 text-xl font-bold">Documentación y pagos sin zonas grises</h3>
+              <p class="mt-3 text-sm leading-7 text-slate-300">
+                Trazabilidad, pesaje, soporte documental y calendario de pago definido. La confianza se construye con procesos visibles.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proceso" class="shell px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="max-w-3xl">
+        <span class="section-kicker">Implantación</span>
+        <h2 class="mt-5 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+          Cambio de proveedor sin fricción operativa
+        </h2>
+        <p class="mt-5 text-lg leading-8 text-slate-600">
+          El objetivo no es solo ofrecer una propuesta mejor, sino facilitar el cambio con una metodología ordenada. La transición debe ser sencilla, rápida y con impacto mínimo en el día a día de la planta.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+        <div class="image-card card-shadow min-h-[520px]">
+          <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80" alt="Logística y almacén industrial" />
+          <div class="image-card-content">
+            <h3 class="text-2xl font-bold">Operativa diseñada para continuidad</h3>
+            <p class="mt-2 text-sm text-slate-200">
+              Retirada, reposición de contenedores y coordinación con producción para evitar tiempos muertos.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative rounded-[2rem] border border-slate-200 bg-white p-6 md:p-8 card-shadow">
+          <div class="step-line hidden md:block"></div>
+
+          <div class="relative z-10 space-y-8">
+            <article class="relative rounded-3xl border border-slate-200 bg-slate-50 p-6 md:ml-8">
+              <div class="flex items-start gap-4">
+                <div class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-blue-600 text-sm font-bold text-white">1</div>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-950">Auditoría inicial</h3>
+                  <p class="mt-2 text-sm leading-7 text-slate-600">
+                    Visita a instalaciones, revisión del flujo de chatarra, identificación de aleaciones y análisis del modelo actual de recogida y valorización.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="relative rounded-3xl border border-slate-200 bg-slate-50 p-6 md:ml-8">
+              <div class="flex items-start gap-4">
+                <div class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-slate-950 text-sm font-bold text-white">2</div>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-950">Propuesta económica y operativa</h3>
+                  <p class="mt-2 text-sm leading-7 text-slate-600">
+                    Definición de precios de referencia, sistema de clasificación, tipo de contenedor, frecuencia de retirada y encaje documental del servicio.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article class="relative rounded-3xl border border-slate-200 bg-slate-50 p-6 md:ml-8">
+              <div class="flex items-start gap-4">
+                <div class="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-emerald-600 text-sm font-bold text-white">3</div>
+                <div>
+                  <h3 class="text-lg font-bold text-slate-950">Implantación y seguimiento</h3>
+                  <p class="mt-2 text-sm leading-7 text-slate-600">
+                    Puesta en marcha del circuito logístico, recogidas programadas, control de incidencias y revisión periódica para mantener la competitividad.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultados" class="shell px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+      <div class="grid gap-8 lg:grid-cols-2">
+        <div class="rounded-[2rem] border border-slate-200 bg-white p-6 md:p-8 card-shadow">
+          <span class="section-kicker">Resultados</span>
+          <h2 class="mt-5 text-3xl font-bold tracking-tight text-slate-950">
+            Impacto estimado en ingresos por valorización
+          </h2>
+          <p class="mt-4 text-slate-600 leading-8">
+            Simulación de referencia para una planta media. La mejora no depende solo del precio por tonelada: también influye la correcta clasificación y la reducción de pérdidas operativas ligadas a la acumulación.
+          </p>
+          <div class="mt-8 chart-box">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+
+        <div class="rounded-[2rem] border border-slate-200 bg-white p-6 md:p-8 card-shadow">
+          <span class="section-kicker">Sostenibilidad y mercado</span>
+          <h2 class="mt-5 text-3xl font-bold tracking-tight text-slate-950">
+            Eficiencia energética y referencia de valor
+          </h2>
+          <p class="mt-4 text-slate-600 leading-8">
+            El reciclaje de aluminio mantiene una ventaja estructural frente a la producción primaria. Esta realidad refuerza el valor estratégico del material y justifica una gestión mucho más rigurosa de cada tonelada generada.
+          </p>
+
+          <div class="mt-8 grid gap-6 md:grid-cols-2 md:items-center">
+            <div class="chart-box h-[280px] md:h-[300px]">
+              <canvas id="doughnutChart"></canvas>
+            </div>
+
+            <div class="rounded-3xl bg-slate-50 p-6">
+              <div class="text-sm font-semibold uppercase tracking-[0.15em] text-slate-500">Punto clave</div>
+              <p class="mt-3 text-sm leading-7 text-slate-600">
+                Un modelo serio de compra de chatarra no solo paga mejor. También mejora orden interno, previsibilidad y trazabilidad, y permite construir una relación de largo plazo basada en datos.
+              </p>
+
+              <div class="mt-5 border-t border-slate-200 pt-5">
+                <div class="text-2xl font-extrabold text-slate-950">95%</div>
+                <div class="mt-1 text-sm text-slate-500">Ahorro energético aproximado frente a producción primaria</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="pb-20">
+      <div class="shell px-4 sm:px-6 lg:px-8">
+        <div class="overflow-hidden rounded-[2rem] bg-gradient-to-r from-blue-800 via-blue-700 to-slate-900 card-shadow">
+          <div class="grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
+            <div class="p-8 md:p-12 text-white">
+              <span class="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-blue-100">
+                Contacto Alueuropa
+              </span>
+
+              <h2 class="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">
+                Solicita información a nuestro equipo
+              </h2>
+
+              <p class="mt-5 max-w-2xl text-lg leading-8 text-blue-100">
+                Como división vinculada a Alueuropa, esta actividad se apoya en la estructura industrial, logística y comercial de la compañía. Puedes contactar directamente con la sede central para ampliar información.
+              </p>
+
+              <div class="mt-8 space-y-4">
+                <div class="rounded-3xl bg-white/10 p-5">
+                  <div class="text-sm font-semibold text-white">Sede Central · Ciempozuelos (Madrid)</div>
+                  <div class="mt-2 text-sm leading-7 text-blue-100">
+                    Carretera Nacional IV, Km 32<br>
+                    Apartado de correos 69<br>
+                    28350 Ciempozuelos, Madrid
+                  </div>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div class="rounded-3xl bg-white/10 p-5">
+                    <div class="text-sm font-semibold text-white">Teléfono</div>
+                    <div class="mt-2 text-sm text-blue-100">+34 91 895 58 00</div>
+                  </div>
+
+                  <div class="rounded-3xl bg-white/10 p-5">
+                    <div class="text-sm font-semibold text-white">Correo electrónico</div>
+                    <div class="mt-2 text-sm text-blue-100">alueuropa@alueuropa.com</div>
+                  </div>
+                </div>
+
+                <div class="rounded-3xl bg-white/10 p-5">
+                  <div class="text-sm font-semibold text-white">Centros de producción</div>
+                  <div class="mt-2 text-sm leading-7 text-blue-100">
+                    Dos Hermanas (Sevilla) · +34 955 44 06 05<br>
+                    El Espinar (Segovia) · +34 921 18 18 50<br>
+                    Arrúbal (La Rioja) · +34 941 48 60 56
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-8 md:p-10">
+              <div class="text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">Solicitud de contacto</div>
+
+              <form class="mt-6 space-y-4">
+                <div>
+                  <label class="mb-2 block text-sm font-medium text-slate-700" for="empresa">Empresa</label>
+                  <input id="empresa" type="text" placeholder="Nombre de la empresa" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100" />
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700" for="nombre">Nombre</label>
+                    <input id="nombre" type="text" placeholder="Persona de contacto" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100" />
+                  </div>
+                  <div>
+                    <label class="mb-2 block text-sm font-medium text-slate-700" for="telefono">Teléfono</label>
+                    <input id="telefono" type="tel" placeholder="Número de teléfono" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="mb-2 block text-sm font-medium text-slate-700" for="email">Correo electrónico</label>
+                  <input id="email" type="email" placeholder="correo@empresa.com" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100" />
+                </div>
+
+                <div>
+                  <label class="mb-2 block text-sm font-medium text-slate-700" for="mensaje">Mensaje</label>
+                  <textarea id="mensaje" rows="4" placeholder="Cuéntanos tu necesidad, volumen estimado o tipo de chatarra" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm outline-none transition focus:border-blue-600 focus:ring-4 focus:ring-blue-100"></textarea>
+                </div>
+
+                <button type="button" class="w-full rounded-full bg-slate-950 px-6 py-4 text-sm font-semibold text-white transition hover:bg-slate-800">
+                  Solicitar información
+                </button>
+
+                <p class="text-xs leading-6 text-slate-500">
+                  Puedes redirigir este formulario al canal de contacto corporativo de Alueuropa o integrarlo con tu sistema comercial.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="shell px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div class="flex items-center gap-3">
+          <div class="brand-mark"><span>AL</span></div>
+          <div>
+            <div class="text-sm font-semibold text-slate-800">Alueuropa Reciclado</div>
+            <div class="text-xs text-slate-500">División de compra y gestión de chatarra de aluminio</div>
+          </div>
+        </div>
+
+        <div class="text-sm text-slate-500">
+          © 2026 Alueuropa · Carretera Nacional IV, Km 32, 28350 Ciempozuelos, Madrid · +34 91 895 58 00 · alueuropa@alueuropa.com
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const wrapLabel = (text, max = 16) => {
+      if (text.length <= max) return text;
+      const words = text.split(' ');
+      const lines = [];
+      let line = '';
+
+      words.forEach((word) => {
+        if ((line + word).length > max) {
+          if (line) lines.push(line.trim());
+          line = word + ' ';
+        } else {
+          line += word + ' ';
+        }
+      });
+
+      if (line) lines.push(line.trim());
+      return lines;
+    };
+
+    const tooltipTitleCallback = {
+      callbacks: {
+        title: function(items) {
+          const item = items[0];
+          const label = item.chart.data.labels[item.dataIndex];
+          return Array.isArray(label) ? label.join(' ') : label;
+        }
+      }
+    };
+
+    Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+    Chart.defaults.color = '#475569';
+
+    const doughnutCtx = document.getElementById('doughnutChart');
+    new Chart(doughnutCtx, {
+      type: 'doughnut',
+      data: {
+        labels: [
+          wrapLabel('Ahorro energético por reciclaje'),
+          wrapLabel('Consumo residual del proceso')
+        ],
+        datasets: [{
+          data: [95, 5],
+          backgroundColor: ['#059669', '#e2e8f0'],
+          borderWidth: 0,
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '73%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              boxWidth: 12,
+              usePointStyle: true,
+              pointStyle: 'circle',
+              padding: 18
+            }
+          },
+          tooltip: tooltipTitleCallback
+        }
+      }
+    });
+
+    const radarCtx = document.getElementById('radarChart');
+    new Chart(radarCtx, {
+      type: 'radar',
+      data: {
+        labels: [
+          wrapLabel('Precio por tonelada'),
+          wrapLabel('Rapidez de recogida'),
+          wrapLabel('Transparencia'),
+          wrapLabel('Gestión de contenedores'),
+          wrapLabel('Soporte documental')
+        ],
+        datasets: [
+          {
+            label: 'Proveedor estándar',
+            data: [52, 40, 35, 58, 42],
+            backgroundColor: 'rgba(148, 163, 184, 0.14)',
+            borderColor: '#94a3b8',
+            pointBackgroundColor: '#cbd5e1',
+            pointBorderColor: '#94a3b8',
+            borderWidth: 2
+          },
+          {
+            label: 'Modelo integral',
+            data: [90, 94, 96, 88, 90],
+            backgroundColor: 'rgba(59, 130, 246, 0.24)',
+            borderColor: '#60a5fa',
+            pointBackgroundColor: '#93c5fd',
+            pointBorderColor: '#60a5fa',
+            borderWidth: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          r: {
+            min: 0,
+            max: 100,
+            ticks: { display: false, stepSize: 20 },
+            angleLines: { color: 'rgba(255,255,255,0.08)' },
+            grid: { color: 'rgba(255,255,255,0.08)' },
+            pointLabels: {
+              color: '#cbd5e1',
+              font: { size: 11, weight: 600 }
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              color: '#e2e8f0',
+              boxWidth: 12,
+              usePointStyle: true,
+              pointStyle: 'circle',
+              padding: 18
+            }
+          },
+          tooltip: tooltipTitleCallback
+        }
+      }
+    });
+
+    const barCtx = document.getElementById('barChart');
+    new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: [
+          wrapLabel('Trimestre 1'),
+          wrapLabel('Trimestre 2'),
+          wrapLabel('Trimestre 3'),
+          wrapLabel('Trimestre 4')
+        ],
+        datasets: [
+          {
+            label: 'Modelo convencional',
+            data: [44, 42, 47, 45],
+            backgroundColor: '#cbd5e1',
+            borderRadius: 10,
+            borderSkipped: false
+          },
+          {
+            label: 'Modelo optimizado',
+            data: [57, 55, 61, 59],
+            backgroundColor: '#2563eb',
+            borderRadius: 10,
+            borderSkipped: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: '#64748b' }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: '#e2e8f0' },
+            ticks: { color: '#64748b' },
+            title: {
+              display: true,
+              text: 'Miles de euros',
+              color: '#475569',
+              font: { weight: 700 }
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              boxWidth: 12,
+              usePointStyle: true,
+              pointStyle: 'circle',
+              padding: 18
+            }
+          },
+          tooltip: tooltipTitleCallback
+        }
+      }
+    });
+  </script>
+</body>
+</html>
